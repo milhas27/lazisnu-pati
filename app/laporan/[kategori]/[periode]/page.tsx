@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DownloadArea, IllustrationNotice } from "@/components/laporan/shared";
+import { ZiswafDetail } from "@/components/laporan/ZiswafDetail";
+import { getPublishedZiswafReports } from "@/lib/reports/ziswaf";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import {
@@ -29,6 +31,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LaporanBulananPage({ params }: Props) {
+  const { kategori, periode } = await params;
+  if (kategori === "ziswaf") {
+    const reports = getPublishedZiswafReports();
+    const selected = reports.find((item) => item.periodId === periode);
+    if (!selected) notFound();
+
+    return (
+      <>
+        <PageHeader
+          breadcrumb={[
+            { label: "Beranda", href: "/" },
+            { label: "Laporan Keuangan", href: "/laporan" },
+            { label: "Detail ZISWAF", href: "/laporan/ziswaf" },
+            { label: selected.label },
+          ]}
+          eyebrow="Laporan bulanan"
+          title="Detail Laporan ZISWAF"
+          description="Ringkasan penghimpunan dan penyaluran zakat, infak, sedekah, dan wakaf berdasarkan periode laporan."
+        />
+        <div className="bg-surface">
+          <div className="mx-auto w-full max-w-[1280px] px-5 py-10 md:px-8 md:py-14">
+            <ZiswafDetail reports={reports} selectedPeriodId={selected.periodId} />
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const report = await findReport(params);
   if (!report) notFound();
 

@@ -83,7 +83,7 @@ export function ComparisonChart({ data, selectedMonth }: ChartProps) {
   return (
     <figure className={`${cardClass} min-w-0`}>
       <figcaption className="font-heading text-lg font-bold text-ink">
-        Pemasukan vs Pengeluaran
+        Pemasukan dan Pengeluaran
       </figcaption>
       <div className="mt-3 flex gap-4 text-sm text-muted">
         <span className="flex items-center gap-2">
